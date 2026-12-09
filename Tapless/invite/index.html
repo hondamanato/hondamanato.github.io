@@ -34,20 +34,36 @@
 <body>
 <div class="card">
   <div class="icon">📅</div>
-  <h1>カレンダーに招待されています</h1>
-  <p>Tapless でカレンダーを共有しましょう。</p>
+  <h1 data-i18n="title">カレンダーに招待されています</h1>
+  <p data-i18n="lead">Tapless でカレンダーを共有しましょう。</p>
 
-  <a class="btn" id="open" href="#">アプリで開く</a>
-  <a class="btn secondary" id="store" href="https://apps.apple.com/app/id6753343387">App Store からダウンロード</a>
+  <a class="btn" id="open" href="#" data-i18n="open">アプリで開く</a>
+  <a class="btn secondary" id="store" href="https://apps.apple.com/app/id6753343387" data-i18n="store">App Store からダウンロード</a>
 
   <div class="note" id="tokenNote">
-    アプリを入れたあと、このページをもう一度開いてください。<br>
-    招待コード<br><code id="token"></code>
+    <span data-i18n="after">アプリを入れたあと、このページをもう一度開いてください。</span><br>
+    <span data-i18n="code">招待コード</span><br><code id="token"></code>
   </div>
-  <div class="note hidden" id="invalid">招待リンクが正しくありません。送信者にリンクを再発行してもらってください。</div>
+  <div class="note hidden" id="invalid" data-i18n="invalid">招待リンクが正しくありません。送信者にリンクを再発行してもらってください。</div>
 </div>
 
 <script>
+  // 日本語の端末なら日本語のまま、それ以外は英語で出す
+  var isJa = (navigator.languages || [navigator.language || '']).some(function (l) { return /^ja/i.test(l); });
+  if (!isJa) {
+    var en = {
+      title: 'You’re invited to a calendar',
+      lead: 'Share calendars with Tapless.',
+      open: 'Open in the App',
+      store: 'Download on the App Store',
+      after: 'After installing the app, open this page again.',
+      code: 'Invitation code',
+      invalid: 'This invitation link isn’t valid. Ask the sender for a new link.'
+    };
+    document.documentElement.lang = 'en';
+    document.title = 'Tapless Calendar Invitation';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = en[el.dataset.i18n]; });
+  }
   var token = new URLSearchParams(location.search).get('token');
   if (!token) {
     document.getElementById('open').classList.add('hidden');
